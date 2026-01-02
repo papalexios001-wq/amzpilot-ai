@@ -1,5 +1,5 @@
 
-import React, { useState, useMemo, useEffect, Dispatch, SetStateAction, useRef } from 'react';
+import React, { useState, useEffect, Dispatch, SetStateAction } from 'react';
 import { BlogPost, ProductDetails, AppConfig, DeploymentMode, ComparisonData } from '../types';
 import { pushToWordPress, fetchRawPostContent, analyzeContentAndFindProduct, splitContentIntoBlocks, IntelligenceCache, generateProductBoxHtml, generateComparisonTableHtml } from '../utils';
 import { ProductBoxPreview } from './ProductBoxPreview';
@@ -22,7 +22,7 @@ interface EditorNode {
     comparisonData?: ComparisonData; // Only for COMPARISON type
 }
 
-export const PostEditor: React.FC<PostEditorProps> = ({ post, config, onBack, allPosts, onSwitchPost }) => {
+export const PostEditor: React.FC<PostEditorProps> = ({ post, config, onBack }) => {
     // Core State
     const [editorNodes, setEditorNodes] = useState<EditorNode[]>([]);
     const [productMap, setProductMap] = useState<Record<string, ProductDetails>>({});

@@ -1,5 +1,5 @@
 
-import { ProductDetails, AppConfig, BlogPost, FAQItem, PostPriority, PostType, DeploymentMode, ComparisonData } from './types';
+import { ProductDetails, AppConfig, BlogPost, PostPriority, PostType, DeploymentMode, ComparisonData } from './types';
 import { GoogleGenAI, Type } from '@google/genai';
 
 // SOTA Intelligence Cache - Persistent across sessions
@@ -101,7 +101,7 @@ export const fetchRawPostContent = async (config: AppConfig, id: number, url: st
     // Attempt to fetch via WordPress API first (Direct then Proxy)
     if (config.wpUrl) {
         const apiUrl = `${wpUrl}/wp-json/wp/v2/posts?slug=${slug}&_fields=id,content,title`;
-        const authHeader = config.wpUser ? { 'Authorization': `Basic ${auth}` } : {};
+        const authHeader: HeadersInit = config.wpUser ? { 'Authorization': `Basic ${auth}` } : {};
 
         // 1. Direct API Attempt
         try {
@@ -279,7 +279,6 @@ export const generateComparisonTableHtml = (data: ComparisonData, products: Prod
 
     // SOTA Table Generator
     const cols = sortedProducts.length;
-    const colClass = cols === 3 ? 'grid-cols-3' : cols === 2 ? 'grid-cols-2' : 'grid-cols-1';
 
     return `<!-- wp:html -->
 <style>
