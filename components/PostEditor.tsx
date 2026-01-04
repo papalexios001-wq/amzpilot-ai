@@ -239,8 +239,12 @@ export const PostEditor: React.FC<PostEditorProps> = ({ post, config, onBack }) 
                 Toastify({ text: "Comparison Matrix Generated", style: { background: "#8b5cf6" } }).showToast();
             }
 
-        } catch (e) {
-            Toastify({ text: "Intelligence Synchronizer Timeout", style: { background: "#ef4444" } }).showToast();
+        } catch (e: any) {
+            console.error(e);
+            // SOTA Error Reporting: Show exact error from the utility function
+            const errorMsg = e.message || "Unknown error";
+            const displayMsg = errorMsg.length > 80 ? errorMsg.substring(0, 77) + "..." : errorMsg;
+            Toastify({ text: `Intelligence Failure: ${displayMsg}`, duration: 5000, style: { background: "#ef4444" } }).showToast();
         } finally { setStatus('idle'); }
     };
 
